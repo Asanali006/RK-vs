@@ -1,0 +1,3 @@
+package kz.rescuehub.service;
+import java.time.*;import java.time.temporal.ChronoUnit;
+public class MatchScorer { public int score(String lostSpecies,String foundSpecies,String lostDistrict,String foundDistrict,String lostColor,String foundColor,String lostSize,String foundSize,LocalDate lostDate,LocalDate foundDate){if(!lostSpecies.equals(foundSpecies)||foundDate.isBefore(lostDate))return -1;long days=ChronoUnit.DAYS.between(lostDate,foundDate);return (lostDistrict.equals(foundDistrict)?35:0)+(lostColor.equals(foundColor)?30:0)+(days<=7?20:0)+(lostSize.equals(foundSize)?15:0);} public boolean isCandidate(int score){return score>=50;} }
