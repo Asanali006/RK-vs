@@ -1,7 +1,8 @@
 target/
 .idea/
 *.iml
-*.db
-*.sqlite
-*.sqlite3
 .DS_Store
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/photos/
